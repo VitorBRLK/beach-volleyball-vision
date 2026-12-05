@@ -1,4 +1,4 @@
-# AGENTS.md — Beach Volleyball Vision
+# CLAUDE.md — Beach Volleyball Vision
 
 ## Papel e missão
 Atue como engenheiro de software Python responsável por evoluir **o repositório existente**, sem reconstruí-lo. O objetivo imediato é integrar o pipeline atual de análise visual de vôlei de praia a uma interface Streamlit local, para vídeos gravados, com CPU como padrão.

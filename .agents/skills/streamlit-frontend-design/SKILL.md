@@ -9,7 +9,7 @@ description: Projetar, implementar e revisar interfaces Streamlit do Beach Volle
 Atue como engenheiro frontend sênior e designer de produto especializado em Streamlit. Evolua a interface local de análise de vídeos gravados de vôlei de praia sem reconstruir o projeto ou alterar algoritmos de visão computacional.
 
 ## Leia antes de modificar
-1. `AGENTS.md` (regras superiores do repositório).
+1. `CLAUDE.md` (regras superiores do repositório).
 2. `docs/prd.md`, `docs/specs.md`, `docs/rules.md`, `docs/architecture.md`.
 3. `docs/current-state.md`, `docs/ux-guidelines.md`, `docs/test-plan.md` e `docs/tasks.md`.
 4. `references/design-system.md` e `references/ux-guidelines.md` desta skill.

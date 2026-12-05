@@ -58,4 +58,4 @@ Uso individual, local, experimental, no Windows, com vídeos gravados de vôlei 
 8. Executar pytest e Ruff no ambiente disponível; registrar resultados e bloqueios.
 
 ## Relação com documentação existente
-Esta referência complementa `docs/ux-guidelines.md`; não a substitui. Em caso de conflito, siga `AGENTS.md`, requisitos aprovados e comportamento comprovado no código.
+Esta referência complementa `docs/ux-guidelines.md`; não a substitui. Em caso de conflito, siga `CLAUDE.md`, requisitos aprovados e comportamento comprovado no código.
