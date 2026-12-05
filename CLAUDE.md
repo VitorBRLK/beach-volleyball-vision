@@ -18,7 +18,7 @@ Python compatível com dependências existentes; OpenCV, YOLOv8 e PyTorch confor
 Use type hints no código novo, nomes descritivos, módulos com responsabilidade única, tratamento explícito de exceções e logging sem dados sensíveis. Siga convenções verificadas do repositório antes de criar outras. Separe UI de processamento por adaptador. Não use `shell=True` com entrada não confiável. Restrinja interface a `127.0.0.1`.
 
 ## Acompanhamento de tarefas
-Tarefas e status ficam em **GitHub Issues + Projects**; siga `docs/workflow.md`. Antes de implementar, leia a issue e vincule RF/RNF/CA. Use branch `issue-<n>-<resumo>`, commits com `(#n)` e PR com `Closes #n`. Comente na issue o resultado e as evidências; não feche issue sem evidência. Pendências fora do escopo viram novas issues. `docs/tasks.md` é só índice histórico.
+Tarefas e status ficam em **GitHub Issues + Projects**; siga `docs/workflow.md`. Antes de implementar, leia a issue, vincule RF/RNF/CA, comente o plano na issue e **aguarde aprovação**; siga os pontos de decisão de `docs/workflow.md` (perguntar antes de mudar escopo, algoritmo, CLI ou dependências; nunca mesclar PR). Use branch `issue-<n>-<resumo>`, commits com `(#n)` e PR com `Closes #n`. Comente na issue o resultado e as evidências; não feche issue sem evidência. Pendências fora do escopo viram novas issues. `docs/tasks.md` é só índice histórico.
 Skills do plugin Superpowers são recomendadas por etapa (ver `docs/workflow.md`); em conflito, as regras deste arquivo e de `docs/rules.md` prevalecem, e a integração é sempre por PR no GitHub, nunca merge local.
 
 ## Testes e conclusão

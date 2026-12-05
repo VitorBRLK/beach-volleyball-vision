@@ -138,3 +138,7 @@ e migração dos itens BL pendentes para issues.
 para quem abrir o projeto no Claude Code (efetivo apenas em pasta confiável). O
 código do plugin não é versionado. A precedência das regras do repositório sobre
 as do plugin está registrada em `CLAUDE.md` e `docs/workflow.md`.
+
+**Confirmado (05/12/2026):** `docs/workflow.md` define os pontos de decisão da IA
+(aprovação do plano antes de implementar, decisões que exigem pergunta e PR sem
+merge pela IA), referenciados em `CLAUDE.md` (issue #11).

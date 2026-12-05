@@ -56,6 +56,26 @@ quando a issue exigir teste manual).
 6. **Homologação**: quando o aceite exigir vídeo real ou navegador, registrar
    resultado em `docs/test-plan.md` e comentar na issue antes de fechá-la.
 
+## Pontos de decisão
+
+A IA não decide tudo sozinha. O ciclo é: **você escolhe a issue → a IA pergunta
+e propõe → você aprova → a IA implementa → você revisa e mescla.**
+
+1. **Antes de codar:** a IA comenta na issue o entendimento, as dúvidas e o
+   plano (com `brainstorming`/`writing-plans`) e **aguarda aprovação explícita**.
+   Sem "ok" do responsável, não há implementação.
+2. **Sempre pergunta antes de:**
+   - mudar escopo, critério de aceite ou requisito (RF/RNF/CA);
+   - alterar algoritmo de detecção, modelo ou contrato da CLI `run.py`;
+   - adicionar ou atualizar dependência;
+   - baixar modelos/datasets ou rodar processamento pesado;
+   - escolher entre abordagens com trade-off relevante;
+   - desviar do plano aprovado.
+3. **Decide sozinha**, dentro do plano aprovado: nomes, organização interna do
+   código, estrutura dos testes, mensagens de log e de commit.
+4. **No fim:** a IA abre o PR e para. Mesclar o PR, fechar issues com
+   homologação manual e publicar versões são decisões do responsável.
+
 ## Skills do Superpowers por etapa
 
 O plugin Superpowers (obra/superpowers) é recomendado em `.claude/settings.json`;
