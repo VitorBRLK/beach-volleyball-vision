@@ -132,3 +132,13 @@ instalados, `pytest -q` resultou em `21 passed` e `ruff check .` em
 **Informado/não verificado:** a primeira execução da CI no GitHub Actions.
 **Planejado:** criação do quadro no GitHub Projects (feita pela interface web)
 e migração dos itens BL pendentes para issues.
+
+**Confirmado:** `.claude/settings.json` declara o marketplace
+`obra/superpowers-marketplace` e habilita `superpowers@superpowers-marketplace`
+para quem abrir o projeto no Claude Code (efetivo apenas em pasta confiável). O
+código do plugin não é versionado. A precedência das regras do repositório sobre
+as do plugin está registrada em `CLAUDE.md` e `docs/workflow.md`.
+
+**Confirmado (05/12/2026):** `docs/workflow.md` define os pontos de decisão da IA
+(aprovação do plano antes de implementar, decisões que exigem pergunta e PR sem
+merge pela IA), referenciados em `CLAUDE.md` (issue #11).
