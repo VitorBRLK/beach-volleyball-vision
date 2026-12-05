@@ -26,6 +26,7 @@ foi criado `run.py` como baseline mínimo para detectar as classes genéricas
 - `app/validation.py`: validação OpenCV e de modelo.
 - `app/storage.py`: arquivos temporários controlados.
 - `tests/`: testes unitários sem inferência pesada.
+- `docs/workflow.md`: fluxo de trabalho e acompanhamento por GitHub Issues + Projects.
 
 ## Contrato da CLI
 

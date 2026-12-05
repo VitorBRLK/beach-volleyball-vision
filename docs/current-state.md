@@ -115,3 +115,20 @@ navegador. O vídeo do usuário não foi processado automaticamente.
 **Fora de escopo:** o baseline não implementa tracking, identidade persistente,
 ações esportivas, rallies, placar, estatísticas ou reconstrução 3D.
 
+
+## Fluxo de trabalho e acompanhamento — 05/12/2026
+
+**Confirmado:** o acompanhamento de tarefas passou para GitHub Issues + Projects,
+descrito em `docs/workflow.md`. Foram adicionados templates de issue
+(`.github/ISSUE_TEMPLATE/`), template de PR (`.github/pull_request_template.md`)
+e CI (`.github/workflows/ci.yml`, Windows, Python 3.13, Ruff + pytest). A skill
+de frontend foi movida de `.agents/skills/` para `.claude/skills/`, caminho lido
+pelo Claude Code.
+
+**Confirmado:** em ambiente Linux com Python 3.13.18, sem Ultralytics/PyTorch
+instalados, `pytest -q` resultou em `21 passed` e `ruff check .` em
+`All checks passed!`; o import de Ultralytics/PyTorch em `run.py` é tardio.
+
+**Informado/não verificado:** a primeira execução da CI no GitHub Actions.
+**Planejado:** criação do quadro no GitHub Projects (feita pela interface web)
+e migração dos itens BL pendentes para issues.

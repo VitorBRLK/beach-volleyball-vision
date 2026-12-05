@@ -1,5 +1,10 @@
 # Backlog técnico
 
+> **Índice histórico.** A partir de 05/12/2026 o acompanhamento de tarefas e
+> status é feito em GitHub Issues + Projects (ver `docs/workflow.md`). Os IDs
+> BL continuam válidos como referência nas issues; status novo não é mais
+> atualizado nesta tabela.
+
 Prioridades: P0 = MVP, P1 = estabilidade, P2 = melhoria. O estado
 **confirmado** abaixo significa evidência por inspeção; a execução permanece
 **informado/não verificado** onde Python, CLI ou vídeo real são necessários.
