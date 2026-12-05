@@ -19,6 +19,7 @@ Use type hints no código novo, nomes descritivos, módulos com responsabilidade
 
 ## Acompanhamento de tarefas
 Tarefas e status ficam em **GitHub Issues + Projects**; siga `docs/workflow.md`. Antes de implementar, leia a issue e vincule RF/RNF/CA. Use branch `issue-<n>-<resumo>`, commits com `(#n)` e PR com `Closes #n`. Comente na issue o resultado e as evidências; não feche issue sem evidência. Pendências fora do escopo viram novas issues. `docs/tasks.md` é só índice histórico.
+Skills do plugin Superpowers são recomendadas por etapa (ver `docs/workflow.md`); em conflito, as regras deste arquivo e de `docs/rules.md` prevalecem, e a integração é sempre por PR no GitHub, nunca merge local.
 
 ## Testes e conclusão
 Teste validação de entrada, parâmetros, estados, subprocesso, saída e concorrência com mocks; teste regressão da CLI e, quando viável, integração com vídeo real. Não declarar testes executados sem evidência. Entregue arquivos alterados, funcionalidades preservadas, comandos verificados, resultados, limitações e pendências. Consulte `docs/test-plan.md`.

@@ -56,6 +56,26 @@ quando a issue exigir teste manual).
 6. **Homologação**: quando o aceite exigir vídeo real ou navegador, registrar
    resultado em `docs/test-plan.md` e comentar na issue antes de fechá-la.
 
+## Skills do Superpowers por etapa
+
+O plugin Superpowers (obra/superpowers) é recomendado em `.claude/settings.json`;
+o código do plugin não fica no repositório. Uso por etapa da issue:
+
+| Etapa | Skill |
+|---|---|
+| Entender a issue e escolher a abordagem | `brainstorming` |
+| Planejar passos pequenos e verificáveis | `writing-plans` |
+| Implementar | `test-driven-development`; `executing-plans` ou `subagent-driven-development` |
+| Investigar bug ou teste falhando | `systematic-debugging` |
+| Antes de declarar concluído | `verification-before-completion` |
+| Revisão e fechamento | `requesting-code-review`, `receiving-code-review`, `finishing-a-development-branch` |
+
+**Precedência:** `CLAUDE.md`, `docs/rules.md` e este documento valem mais que as
+sugestões do plugin. Em especial: um branch por issue, integração somente por PR
+no GitHub com `Closes #n` (sem merge local na `main`), sem worktrees obrigatórias
+e sem processamento pesado ou downloads sem autorização. Planos e specs gerados
+pelo plugin só entram no repositório se forem úteis como documentação da issue.
+
 ## Papel da IA (Claude Code)
 
 - Ler a issue antes de implementar e confirmar o vínculo com RF/RNF/CA.
