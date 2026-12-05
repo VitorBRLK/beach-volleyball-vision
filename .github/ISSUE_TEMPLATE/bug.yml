@@ -1,0 +1,35 @@
+name: Bug
+description: Comportamento incorreto da interface, adaptador ou CLI
+labels: ["bug"]
+body:
+  - type: textarea
+    id: descricao
+    attributes:
+      label: O que aconteceu
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos para reproduzir
+      placeholder: |
+        1. ...
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Comportamento esperado
+    validations:
+      required: true
+  - type: input
+    id: ambiente
+    attributes:
+      label: Ambiente
+      description: Sistema, versão do Python, CPU/CUDA, comando usado.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Sem caminhos privados ou dados pessoais.
+      render: text

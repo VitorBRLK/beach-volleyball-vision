@@ -46,3 +46,5 @@ Vídeo curto autorizado e arquivo inválido pequeno; modelos locais existentes. 
 | 11/11/2026 | Windows / Python 3.13.17 | `.venv\Scripts\python.exe -m pytest -q` | **confirmado** | Execução final: `21 passed in 6.55s` |
 | 11/11/2026 | Windows / Ruff 0.17.4 | `.venv\Scripts\python.exe -m ruff check .` | **confirmado** | `All checks passed!` |
 | 11/11/2026 | Vídeo real do usuário | Fluxo Streamlit completo | **planejado** | Aguardando seleção e início explícito pelo usuário; precisão e tempo ainda não medidos |
+| 05/12/2026 | Linux / Python 3.13.18 (sem Ultralytics) | `python -m pytest -q` | **confirmado** | `21 passed in 0.86s` |
+| 05/12/2026 | Linux / Ruff 0.17.4 | `python -m ruff check .` | **confirmado** | `All checks passed!` |

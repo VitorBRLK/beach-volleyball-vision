@@ -1,0 +1,31 @@
+name: Tarefa
+description: Funcionalidade, melhoria ou documentação
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: Objetivo
+      description: O que precisa ser feito e por quê.
+    validations:
+      required: true
+  - type: input
+    id: requisitos
+    attributes:
+      label: Requisitos vinculados
+      description: RF/RNF/CA de docs/prd.md e item BL, se houver.
+      placeholder: "RF-007, CA-005, BL-008"
+  - type: textarea
+    id: aceite
+    attributes:
+      label: Critérios de aceite
+      description: Como verificar que está pronto (testes, smoke, homologação).
+      placeholder: |
+        - [ ] ...
+    validations:
+      required: true
+  - type: textarea
+    id: fora
+    attributes:
+      label: Fora de escopo
+      description: O que esta tarefa não deve alterar.
