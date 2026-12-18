@@ -1,7 +1,21 @@
 # Estratégia de desempenho
 
-## Hardware de referência informado
-Windows; Intel Core i3 (geração desconhecida); 16 GB RAM; disco 250 GB (livre desconhecido); GPU dedicada não confirmada. CPU é o padrão. **Nenhum benchmark foi executado.**
+## Hardware-alvo
+**Confirmado (17/12/2026, decisão do responsável na issue #2):** Windows 10 Pro 19045; Intel Core i5-8400 @ 2,80 GHz; 16 GB RAM; cerca de 130 GB livres em C:; sem CUDA disponível. CPU é o padrão. A referência anterior a um Intel Core i3 (informada, não verificada) foi substituída por esta máquina.
+
+## Linha de base medida — 17/12/2026 (#2)
+| Item | Valor | Status |
+|---|---|---|
+| Versões | Python 3.13.17; PyTorch 2.16.0+cpu; OpenCV 5.0.0; Ultralytics 8.4.211; Streamlit 1.67.0 | **confirmado** |
+| Modelo | `models/yolov8n.pt`, classes `person` e `sports ball`, `--device cpu` | **confirmado** |
+| Entrada | 1920x1080, 30 fps, H.264, 94,4 s, 2.831 quadros legíveis, 55.289.638 bytes | **confirmado** |
+| Tempo total (UI, inclui carregar modelo) | 197,48 s ≈ 14,3 quadros/s ≈ 2,1× a duração do vídeo | **confirmado** |
+| Tempo de carregamento do modelo | não medido separadamente | **informado/não verificado** |
+| Saída | 363.941.474 bytes (≈ 6,6× a entrada), codec mp4v/FMP4 | **confirmado** |
+| RAM | pico 690,5 MB durante a execução; 842,8 MB após exibir o resultado (soma dos processos Python) | **confirmado** |
+| CPU | média 90,3%, máximo 100% (CPU total da máquina) | **confirmado** |
+
+Medição única, com um vídeo. Não generalizar para outras resoluções ou durações sem repetir.
 
 ## Linha de base a medir
 Versões de Python/PyTorch/OpenCV/YOLO; resolução, FPS e duração do vídeo; tamanho de entrada/saída; tempo de carregamento do modelo; tempo total; quadros processados por segundo; uso máximo de RAM, CPU e disco. Registrar máquina, modelo e configurações para comparação.

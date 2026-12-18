@@ -142,3 +142,41 @@ as do plugin está registrada em `CLAUDE.md` e `docs/workflow.md`.
 **Confirmado (05/12/2026):** `docs/workflow.md` define os pontos de decisão da IA
 (aprovação do plano antes de implementar, decisões que exigem pergunta e PR sem
 merge pela IA), referenciados em `CLAUDE.md` (issue #11).
+
+## Homologação com vídeo real — 17/12/2026 (issue #2)
+
+**Confirmado:** este checkout não tinha `.venv`, `models/`, `data/` nem Python
+instalado. Com autorização, foram instalados Python 3.13.17 (winget, escopo do
+usuário) e as dependências de `requirements-dev.txt`; o peso `models/yolov8n.pt`
+foi obtido e conferido (6.549.796 bytes, mesmo SHA-256). PyTorch resolveu
+**2.16.0+cpu**, diferente do 2.15.0+cpu registrado antes, porque não está fixado
+em `requirements.txt`. `pytest -q`: `21 passed`; Ruff: `All checks passed!`.
+
+**Confirmado:** hardware-alvo definido pelo responsável: Intel Core i5-8400,
+16 GB RAM, Windows 10 Pro 19045, sem CUDA (ver `docs/performance.md`).
+
+**Confirmado:** fluxo Streamlit completo em `127.0.0.1:8501` com vídeo real
+autorizado (1920x1080, 30 fps, 94,4 s, 2.831 quadros legíveis; o último quadro
+declarado está corrompido na própria entrada), CPU e modelo padrão. Estado
+concluído; "Tempo medido: 197.48 s"; saída MP4 de 363.941.474 bytes com os mesmos
+2.831 quadros, resolução e FPS. Entrada temporária removida, nenhum `.partial.mp4`
+restante e trava liberada. RAM: pico 690,5 MB durante a execução e 842,8 MB após
+exibir o resultado; CPU média 90,3%. Cobre CA-001, CA-003 e CA-004; CA-005 na
+parte de geração do arquivo.
+
+**Confirmado (qualitativo, 6 quadros):** atletas em primeiro plano detectadas;
+público ao fundo também recebe caixas (o baseline não distingue atletas); bolas
+paradas na areia não detectadas; uma bola no ar detectada com confiança 0,27.
+Nenhuma métrica numérica de precisão foi calculada.
+
+**Informado/não verificado:** relato do usuário de que o player não exibiu o
+vídeo (saída mp4v/FMP4) e de que o download funcionou. Verificação formal: #3
+(reprodução) e #4 (integridade do download).
+
+**Lacunas novas:**
+- Após concluir, o processo Streamlit passou de cerca de 193 MB para 835 MB.
+  Causa provável, **informado/não verificado**: `st.video` e `st.download_button`
+  em `app/web.py:503-505` carregam a saída inteira na memória; possível conflito
+  com RNF-003.
+- A saída mp4v ficou 6,6× maior que a entrada H.264; risco de disco em vídeos longos.
+- O subprocesso não tem timeout em `app/runner.py`; não causou problema nesta execução.
