@@ -8,6 +8,7 @@ from typing import Any
 
 VIDEO_EXTENSIONS = frozenset({".avi", ".mkv", ".mov", ".mp4", ".webm"})
 MODEL_EXTENSIONS = frozenset({".onnx", ".pt"})
+BROWSER_PLAYABLE_CODECS = frozenset({"avc1", "h264", "vp80", "vp90", "av01"})
 
 
 class ValidationError(ValueError):
@@ -69,6 +70,27 @@ def probe_video(path: Path) -> VideoMetadata:
         )
     finally:
         capture.release()
+
+
+def read_video_codec(path: Path) -> str | None:
+    """Retorna o FourCC do vídeo em minúsculas ou None se não puder ser lido."""
+
+    try:
+        import cv2  # type: ignore[import-not-found]
+    except ImportError:
+        return None
+
+    capture: Any = cv2.VideoCapture(str(path))
+    try:
+        if not capture.isOpened():
+            return None
+        fourcc = int(capture.get(cv2.CAP_PROP_FOURCC))
+    finally:
+        capture.release()
+    if fourcc <= 0:
+        return None
+    codec = fourcc.to_bytes(4, "little").decode("ascii", errors="replace")
+    return codec.strip("\x00 ").lower() or None
 
 
 def _validate_regular_file(path: Path, description: str) -> None:

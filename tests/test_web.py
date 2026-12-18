@@ -125,6 +125,79 @@ def test_process_submission_accepts_default_local_model(tmp_path: Path) -> None:
     assert save_upload.call_count == 2
 
 
+def _render_result_script(output: str, override: bool, codec: str | None) -> None:
+    from pathlib import Path
+    from unittest.mock import patch
+
+    from app import web
+    from app.runner import ExecutionStatus, PipelineResult
+
+    result = PipelineResult(
+        status=ExecutionStatus.COMPLETED,
+        elapsed_seconds=1.0,
+        output_path=Path(output),
+    )
+    if override:
+        with patch("app.web.read_video_codec", return_value=codec):
+            web._render_result(result)
+    else:
+        web._render_result(result)
+
+
+def _run_result(output: Path, override: bool = False, codec: str | None = None):
+    return AppTest.from_function(
+        _render_result_script, args=(str(output), override, codec)
+    ).run(timeout=10)
+
+
+def _write_mp4v_video(path: Path) -> Path:
+    import cv2
+    import numpy as np
+
+    writer = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*"mp4v"), 5.0, (32, 32))
+    assert writer.isOpened()
+    for _ in range(2):
+        writer.write(np.zeros((32, 32, 3), dtype=np.uint8))
+    writer.release()
+    return path
+
+
+def test_result_warns_when_codec_is_not_browser_playable(tmp_path: Path) -> None:
+    app = _run_result(_write_mp4v_video(tmp_path / "resultado.mp4"))
+
+    assert not app.exception
+    expected = (
+        "O navegador pode não reproduzir este vídeo (codec FMP4). Use o botão "
+        '"Baixar vídeo anotado" para assistir em um reprodutor local.'
+    )
+    assert [warning.value for warning in app.warning] == [expected]
+    assert len(app.get("download_button")) == 1
+
+
+def test_result_does_not_warn_for_browser_playable_codec(tmp_path: Path) -> None:
+    app = _run_result(
+        _write_mp4v_video(tmp_path / "resultado.mp4"), override=True, codec="avc1"
+    )
+
+    assert not app.exception
+    assert len(app.warning) == 0
+    assert len(app.get("download_button")) == 1
+
+
+def test_result_warns_when_codec_is_unknown(tmp_path: Path) -> None:
+    app = _run_result(
+        _write_mp4v_video(tmp_path / "resultado.mp4"), override=True, codec=None
+    )
+
+    assert not app.exception
+    expected = (
+        "Não foi possível identificar o codec deste vídeo, e o navegador pode não "
+        'reproduzi-lo. Use o botão "Baixar vídeo anotado" para assistir em um '
+        "reprodutor local."
+    )
+    assert [warning.value for warning in app.warning] == [expected]
+
+
 def test_format_bytes_uses_measured_units() -> None:
     assert web._format_bytes(512) == "512 B"
     assert web._format_bytes(2048) == "2.0 KB"
