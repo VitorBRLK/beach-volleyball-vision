@@ -203,3 +203,23 @@ aviso. O RF-007 (vídeo compatível com navegador) continua **parcial** até a #
 **Planejado:** acompanhamento de progresso do processamento, pedido pelo
 responsável durante a inspeção. Exige que `run.py` informe o andamento, o que
 muda a saída da CLI; tratado na #17.
+
+## Integridade do download — 17/12/2026 (issue #4)
+
+**Confirmado:** `tests/test_web.py::test_download_button_serves_exact_output_bytes`
+renderiza `_render_result` via `AppTest` com um vídeo mp4v real e captura o que
+`app/web.py` entrega ao `st.download_button`. Ele confere SHA-256, tamanho,
+`file_name` e `mime="video/mp4"`. Uma alteração temporária que entregava 1 byte
+a menos fez o teste falhar; ela foi desfeita. `app/`, `run.py` e as dependências
+não mudaram. `pytest -q`: `28 passed`; Ruff: `All checks passed!`.
+
+**Confirmado (evidência indireta):** o arquivo baixado pelo responsável na #2 e
+a saída gerada na #3, com o mesmo vídeo e a mesma configuração, têm 363.941.474
+bytes e o mesmo SHA-256. A saída original da #2 foi apagada antes da
+comparação, então o download não foi comparado com o arquivo exato que lhe deu
+origem. Por decisão do responsável, não houve nova verificação manual direta.
+O determinismo observado vale apenas para este vídeo, este modelo e CPU.
+
+**Limitação:** o `AppTest` não expõe os bytes do botão (só uma URL simulada); o
+teste lê o conteúdo no ponto em que a interface o entrega ao Streamlit. O
+consumo de memória do download continua na #14.
