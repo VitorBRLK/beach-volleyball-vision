@@ -6,12 +6,17 @@ valida arquivos, impede duas execuções simultâneas e disponibiliza o vídeo g
 
 ## Estado
 
+Versão **v0.1.0** (MVP local). Mudanças em [CHANGELOG.md](CHANGELOG.md).
+
 **Confirmado:** a camada web, o adaptador, a CLI baseline e os testes estão presentes.
 
-**Confirmado:** Python 3.13.17, Streamlit 1.67.0, OpenCV 5.0.0, pytest 9.2.0 e
-Ruff 0.17.4, Ultralytics 8.4.211 e PyTorch 2.15.0+cpu estão instalados no ambiente
-virtual `.venv`. Os testes e o lint passam, o smoke da interface retornou HTTP 200
-em `127.0.0.1:8501` e a CLI processou um vídeo sintético curto em CPU.
+**Confirmado (18/12/2026, clone limpo no Windows 10):** com Python 3.13.17, a
+instalação abaixo resolveu Streamlit 1.67.0, OpenCV 5.0.0, Ultralytics 8.4.211,
+PyTorch 2.16.0+cpu, pytest 9.2.0 e Ruff 0.17.4. O PyTorch não está fixado em
+`requirements.txt`, então outra instalação pode resolver outra versão. Os testes
+e o lint passaram e a interface respondeu HTTP 200 em `127.0.0.1`. Um vídeo real
+de 94 s em 1080p foi processado em CPU (Intel Core i5-8400) em 197,48 s; ver
+`docs/performance.md`.
 
 **Confirmado:** o pipeline original não foi recuperado. Com autorização explícita,
 foi criado `run.py` como baseline mínimo para detectar as classes genéricas
@@ -33,7 +38,7 @@ foi criado `run.py` como baseline mínimo para detectar as classes genéricas
 O contrato abaixo está **confirmado** por testes e smoke sintético:
 
 ```powershell
-py run.py VIDEO --out SAIDA --model MODELO --device cpu
+.\.venv\Scripts\python.exe run.py VIDEO --out SAIDA --model MODELO --device cpu
 ```
 
 O arquivo `run.py` permanece na raiz. O baseline não implementa tracking,
@@ -41,14 +46,26 @@ identificação de atletas, ações, rallies, placar ou estatísticas.
 
 ## Preparação e execução
 
-Os comandos abaixo foram **confirmados** no Windows com Python 3.13:
+Os comandos abaixo foram **confirmados** em 18/12/2026, no Windows 10 PowerShell,
+num clone limpo. Se o Python 3.13 não estiver instalado, a instalação usada na
+verificação foi:
+
+```powershell
+winget install --id Python.Python.3.13 --exact --version 3.13.17 --scope user
+```
+
+Depois, na pasta do repositório:
 
 ```powershell
 py -3.13 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-py -m pip install -r requirements.txt
-py -m streamlit run streamlit_app.py
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run streamlit_app.py
 ```
+
+Os comandos chamam o Python do `.venv` diretamente. **Não é preciso** rodar
+`.\.venv\Scripts\Activate.ps1`. Com a política de execução padrão do Windows
+(`Restricted`), esse script é bloqueado, e um `py -m pip` depois de uma ativação
+que falhou instalaria as dependências no Python global.
 
 A configuração versionada restringe o servidor a `127.0.0.1`. Não altere o bind
 para uma interface de rede sem avaliar os riscos. O peso local não é versionado.
@@ -68,16 +85,43 @@ Esse comando baixa o peso; execute-o somente com autorização e acesso à rede.
 Com as dependências de desenvolvimento instaladas:
 
 ```powershell
-py -m pip install -r requirements-dev.txt
-py -m pytest -q
-py -m ruff check .
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m ruff check .
 ```
 
-Status atual: **confirmado**, com 21 testes aprovados e Ruff sem ocorrências.
-Consulte `docs/current-state.md` e `docs/test-plan.md` para evidências e pendências.
+Status atual: **confirmado**, com 32 testes aprovados e Ruff sem ocorrências,
+também na CI do Windows. Consulte `docs/current-state.md` e `docs/test-plan.md`
+para evidências e pendências.
 
 ## Limites do MVP
 
 Sem placar, estatísticas, identificação nominal, classificação de ações,
 rallies automáticos, 3D, API, banco, autenticação ou processamento em nuvem.
+
+## Limitações conhecidas da v0.1.0
+
+- **Reprodução no navegador:** a saída usa o codec mp4v (FMP4), que o Chrome
+  não reproduz. A interface avisa e o download funciona. Ver
+  [#15](https://github.com/VitorBRLK/beach-volleyball-vision/issues/15).
+- **Queda do Streamlit durante uma execução:** o `run.py` continua rodando como
+  processo órfão e a trava é liberada. Contorno: não fechar o Streamlit durante
+  um processamento. Ver [#20](https://github.com/VitorBRLK/beach-volleyball-vision/issues/20).
+- **Memória ao exibir o resultado:** o Streamlit passou de cerca de 193 MB para
+  835 MB ao mostrar uma saída de 364 MB. Ver
+  [#14](https://github.com/VitorBRLK/beach-volleyball-vision/issues/14).
+- **Tamanho da saída:** cerca de 6,6 vezes o vídeo de entrada (mesmo caso medido).
+  Os resultados em `data/outputs/` não são apagados automaticamente.
+- **Sem progresso nem timeout:** a interface mostra só "Processando vídeo" até
+  o fim. Ver [#17](https://github.com/VitorBRLK/beach-volleyball-vision/issues/17)
+  e [#16](https://github.com/VitorBRLK/beach-volleyball-vision/issues/16).
+- **Qualidade da detecção (baseline YOLOv8n genérico):** nos quadros inspecionados,
+  as atletas foram detectadas, o público também recebe caixas e bolas paradas na
+  areia não foram detectadas. Não há tracking nem métricas de precisão.
+- **Pipeline original:** não foi recuperado; o `run.py` é um baseline. Ver
+  [#8](https://github.com/VitorBRLK/beach-volleyball-vision/issues/8).
+- **Licença:** o repositório ainda não tem licença, então todos os direitos ficam
+  reservados. **Informado/não verificado:** o Ultralytics e o peso `yolov8n.pt`
+  são distribuídos sob AGPL-3.0. Ver [#7](https://github.com/VitorBRLK/beach-volleyball-vision/issues/7).
+- **Desempenho:** medido em uma máquina e com um vídeo; não generalizar.
 

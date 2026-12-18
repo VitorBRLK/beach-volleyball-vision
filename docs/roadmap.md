@@ -3,6 +3,13 @@
 ## Fase 1 — MVP web (escopo atual)
 Auditoria do código, documentação, adaptador, Streamlit local, seleção de vídeo/modelo, CPU, estados/erros, saída reproduzível e controle de concorrência. Marco: critérios CA-001 a CA-008 validados.
 
+**Status do marco (18/12/2026, v0.1.0):** CA-001–004 e CA-008 **confirmados**.
+CA-005 é **parcial**: o download é íntegro, mas a reprodução no navegador falha
+(#15). CA-006 está **confirmado, com exceção** para queda do Streamlit (#20).
+CA-007 está **confirmado no baseline**, porque o pipeline original não foi
+recuperado (#8). Por decisão do responsável, a v0.1.0 é publicada com essas
+limitações conhecidas.
+
 ## Fase 2 — Qualidade das detecções (hipótese futura)
 Avaliar falhas de YOLO em bola pequena; comparar modelos especializados; melhorar rastreamento/oclusões e persistência de IDs. Requer vídeos rotulados e métricas antes de escolher solução.
 

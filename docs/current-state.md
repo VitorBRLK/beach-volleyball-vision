@@ -248,3 +248,30 @@ arquivo `.processing.lock` continua no disco por design) e rejeição pelo
 não ao `run.py` filho. Num diagnóstico com `run.py` falso, ao matar o pai o filho
 continuou vivo e a trava ficou livre, então uma nova execução poderia começar em
 paralelo com o órfão.
+
+## Versão v0.1.0 — 18/12/2026 (issue #9)
+
+**Confirmado:** as issues P0 da Fase 1 (#2, #3, #4 e #5) estão fechadas, e a
+`main` em `6611a09` foi verificada num clone limpo seguindo o README:
+- venv e `pip install` com retorno 0;
+- `32 passed` e Ruff limpo;
+- smoke do Streamlit com HTTP 200 em `127.0.0.1`.
+
+O passo `Activate.ps1` do README antigo é bloqueado pela política padrão
+`Restricted`. O README passou a chamar `.\.venv\Scripts\python.exe` diretamente.
+Também foram criados `CHANGELOG.md` e a seção "Limitações conhecidas da v0.1.0"
+no README.
+
+| CA | Status na v0.1.0 |
+|---|---|
+| CA-001, CA-002, CA-003, CA-004, CA-008 | **confirmado** |
+| CA-005 | **parcial**: download íntegro (#4); reprodução no navegador falha (#15) |
+| CA-006 | **confirmado, com exceção**: queda do Streamlit deixa órfão (#20) |
+| CA-007 | **confirmado no baseline**; pipeline original ausente (#8) |
+
+**Decisão do responsável:** publicar com essas limitações e **sem `LICENSE`**
+(definição na #7). **Informado/não verificado:** o Ultralytics e o peso
+`yolov8n.pt` usam AGPL-3.0.
+
+**Planejado:** tag `v0.1.0` e release no GitHub após o merge, com autorização
+explícita do responsável.
