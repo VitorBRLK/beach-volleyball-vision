@@ -223,3 +223,28 @@ O determinismo observado vale apenas para este vídeo, este modelo e CPU.
 **Limitação:** o `AppTest` não expõe os bytes do botão (só uma URL simulada); o
 teste lê o conteúdo no ponto em que a interface o entrega ao Streamlit. O
 consumo de memória do download continua na #14.
+
+## Trava com processos reais — 18/12/2026 (issue #5)
+
+**Confirmado (bug corrigido):** no Windows, `msvcrt.locking` aplica bloqueio
+obrigatório ao byte 0 de `data/.processing.lock`. Uma segunda tentativa lia esse
+byte antes de travar (`handle.read(1)`) e recebia `PermissionError`, fora do
+`try`. O runner tratava como `OSError` genérico e mostrava "Não foi possível
+iniciar o pipeline." em vez de "Já existe um processamento em andamento." O
+subprocesso já não iniciava, então o CA-006 valia, mas a mensagem feria o CA-004.
+Com aprovação do responsável, a leitura e a escrita do byte passaram para dentro
+do mesmo `try` em `ExecutionLock.__enter__` (`app/runner.py`); nenhuma outra
+mudança em `app/`.
+
+**Confirmado:** `tests/test_execution_lock.py` usa processos reais, sem
+inferência: bloqueio entre processos, bloqueio no próprio processo (só no
+Windows), liberação em até 5 s após `kill` do detentor (sem trava órfã; o
+arquivo `.processing.lock` continua no disco por design) e rejeição pelo
+`PipelineRunner` sem chamar `subprocess.run`. Uma mutação que remove o
+`msvcrt.locking` faz os 4 falharem. `pytest -q`: `32 passed`; Ruff:
+`All checks passed!`.
+
+**Confirmado (lacuna nova, #20):** a trava pertence ao processo do Streamlit,
+não ao `run.py` filho. Num diagnóstico com `run.py` falso, ao matar o pai o filho
+continuou vivo e a trava ficou livre, então uma nova execução poderia começar em
+paralelo com o órfão.
