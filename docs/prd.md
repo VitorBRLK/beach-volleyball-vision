@@ -27,7 +27,7 @@ Abrir navegador local → escolher arquivo → validar vídeo/modelo → selecio
 | RF-004 | Selecionar dispositivo com CPU padrão | **Confirmado** no código e smoke sintético |
 | RF-005 | Iniciar pipeline existente via adaptador | Baseline **confirmado**; pipeline original não fornecido |
 | RF-006 | Mostrar idle/running/completed/failed | Confirmado no código; teste não verificado |
-| RF-007 | Reproduzir vídeo anotado compatível com navegador | Confirmado no código; navegador não verificado |
+| RF-007 | Reproduzir vídeo anotado compatível com navegador | **Parcial**: no Chrome, a saída mp4v/FMP4 não toca; aviso e download **confirmados** (#3); compatibilidade pendente na #15 |
 | RF-008 | Disponibilizar arquivo de saída | Confirmado no código; teste não verificado |
 | RF-009 | Impedir execuções simultâneas | Confirmado no código; teste não verificado |
 | RF-010 | Mostrar informações básicas verificáveis da execução | Confirmado no código; execução não verificada |

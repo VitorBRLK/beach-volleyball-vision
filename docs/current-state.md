@@ -180,3 +180,26 @@ vídeo (saída mp4v/FMP4) e de que o download funcionou. Verificação formal: #
   com RNF-003.
 - A saída mp4v ficou 6,6× maior que a entrada H.264; risco de disco em vídeos longos.
 - O subprocesso não tem timeout em `app/runner.py`; não causou problema nesta execução.
+
+## Aviso de reprodução e inspeção no navegador — 17/12/2026 (issue #3)
+
+**Confirmado:** `app/validation.py` passou a expor `read_video_codec(path)`, que
+lê o FourCC com OpenCV, e `BROWSER_PLAYABLE_CODECS` (`avc1`, `h264`, `vp80`,
+`vp90`, `av01`). Em `app/web.py`, `_render_result` mostra `st.warning` antes do
+player quando o codec não está nesse conjunto ou não pode ser identificado. O
+aviso indica o botão "Baixar vídeo anotado". O player e o download não mudaram.
+`run.py`, o runner e as dependências também não mudaram. `pytest -q`:
+`27 passed`; Ruff: `All checks passed!`.
+
+**Confirmado (relato do responsável, Chrome, versão não informada):** o desktop
+ficou legível, o CTA fica desabilitado sem upload, o foco é visível com Tab, o
+aviso FMP4 aparece antes do player, o player não reproduz a saída e o download
+funciona. A 375 px não houve rolagem horizontal nem elementos cortados.
+
+**Limitação:** o servidor não sabe se o navegador realmente reproduziu o vídeo;
+o aviso se baseia só no codec. Um H.264 com perfil sem suporte não geraria
+aviso. O RF-007 (vídeo compatível com navegador) continua **parcial** até a #15.
+
+**Planejado:** acompanhamento de progresso do processamento, pedido pelo
+responsável durante a inspeção. Exige que `run.py` informe o andamento, o que
+muda a saída da CLI; tratado na #17.
