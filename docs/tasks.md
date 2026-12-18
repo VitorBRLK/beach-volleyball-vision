@@ -20,7 +20,7 @@ Critérios CA referem-se a `prd.md`.
 | BL-006 | Iniciar execução | P0 | BL-003, BL-005 | app/web.py | CA-003; integração | Integração baseline sintética **confirmado**; vídeo real **planejado** |
 | BL-007 | Estado e erros | P0 | BL-006 | app/web.py | CA-004; mocks de falha | Código e mocks de falha **confirmado** |
 | BL-008 | Reproduzir saída | P0 | BL-006 | app/web.py | CA-005; navegador/codec | Chrome: player não toca a saída FMP4; aviso de codec e download **confirmados** (#3); codec compatível pendente (#15) |
-| BL-009 | Acesso à saída | P0 | BL-006 | app/web.py | CA-005; arquivo íntegro | Código **confirmado**; teste **informado/não verificado** |
+| BL-009 | Acesso à saída | P0 | BL-006 | app/web.py | CA-005; arquivo íntegro | Código, teste automatizado de bytes e SHA-256 do download real **confirmado** (#4) |
 | BL-010 | Controle de concorrência | P0 | BL-003 | app/runner.py | CA-006; dupla tentativa | Código e teste com mock **confirmado**; teste multiprocesso **planejado** |
 | BL-011 | Configurar YOLO | P0 | BL-003 | app/web.py | Modelo válido/inválido; testes | Upload, peso padrão, classes e inferência sintética **confirmado** |
 | BL-012 | Métricas reais de execução | P1 | BL-003 | app/runner.py | Tempo medido; testes | Medição em código e valor real (197,48 s) **confirmado** (#2) |
