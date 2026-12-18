@@ -133,6 +133,101 @@ def test_pipeline_removes_partial_output_after_inference_failure(
     assert not list(tmp_path.glob("*.partial.mp4"))
 
 
+class ClosedWriter:
+    def __init__(self) -> None:
+        self.released = False
+
+    def isOpened(self) -> bool:
+        return False
+
+    def release(self) -> None:
+        self.released = True
+
+
+def _fourcc_name(*chars: str) -> str:
+    return "".join(chars)
+
+
+def _writer_factory(open_codecs: set[str], created: list[str]):
+    def factory(path: str, fourcc: str, *_args: object) -> object:
+        created.append(fourcc)
+        if fourcc in open_codecs:
+            return FakeWriter(path)
+        return ClosedWriter()
+
+    return factory
+
+
+def _run_with_writers(tmp_path: Path, open_codecs: set[str], created: list[str]):
+    input_path = tmp_path / "entrada.mp4"
+    model_path = tmp_path / "modelo.pt"
+    output_path = tmp_path / "resultado.mp4"
+    input_path.write_bytes(b"video")
+    model_path.write_bytes(b"modelo")
+    fake_model = FakeModel(str(model_path))
+
+    with (
+        patch("run._load_yolo_class", return_value=lambda _path: fake_model),
+        patch("run.cv2.VideoCapture", return_value=FakeCapture()),
+        patch("run.cv2.VideoWriter", side_effect=_writer_factory(open_codecs, created)),
+        patch("run.cv2.VideoWriter_fourcc", side_effect=_fourcc_name),
+    ):
+        run.run_pipeline(input_path, output_path, model_path)
+    return output_path
+
+
+def test_pipeline_writes_h264_by_default(tmp_path: Path) -> None:
+    created: list[str] = []
+
+    output_path = _run_with_writers(tmp_path, {"avc1", "mp4v"}, created)
+
+    assert created == ["avc1"]
+    assert output_path.read_bytes() == b"video"
+
+
+def test_pipeline_falls_back_to_mp4v_when_h264_unavailable(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    created: list[str] = []
+
+    with caplog.at_level("WARNING", logger="run"):
+        output_path = _run_with_writers(tmp_path, {"mp4v"}, created)
+
+    assert created == ["avc1", "mp4v"]
+    assert output_path.read_bytes() == b"video"
+    assert any(
+        record.levelname == "WARNING" and "mp4v" in record.getMessage()
+        for record in caplog.records
+    )
+
+
+def test_pipeline_fails_when_no_codec_opens(tmp_path: Path) -> None:
+    created: list[str] = []
+
+    with pytest.raises(run.PipelineError, match="Nao foi possivel criar o video"):
+        _run_with_writers(tmp_path, set(), created)
+
+    assert created == ["avc1", "mp4v"]
+    assert not list(tmp_path.glob("*.partial.mp4"))
+    assert not (tmp_path / "resultado.mp4").exists()
+
+
+def test_open_writer_with_real_opencv_produces_readable_video(tmp_path: Path) -> None:
+    import numpy as np
+
+    from app.validation import read_video_codec
+
+    path = tmp_path / "saida.mp4"
+    writer, codec = run._open_writer(path, 5.0, (64, 48))
+    for _ in range(3):
+        writer.write(np.zeros((48, 64, 3), dtype=np.uint8))
+    writer.release()
+
+    assert codec in run.OUTPUT_CODECS
+    expected = {"avc1": "h264", "mp4v": "fmp4"}[codec]
+    assert read_video_codec(path) == expected
+
+
 def test_model_must_expose_person_or_ball_class() -> None:
     with pytest.raises(run.PipelineError, match="classes compativeis"):
         run._target_class_ids({5: "cat"})

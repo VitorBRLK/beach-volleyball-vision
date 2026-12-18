@@ -14,6 +14,8 @@ import cv2
 
 LOGGER = logging.getLogger(__name__)
 TARGET_LABELS = frozenset({"person", "sports ball", "ball", "volleyball"})
+# H.264 (avc1) toca em navegadores; mp4v fica como fallback se o encoder faltar.
+OUTPUT_CODECS: tuple[str, ...] = ("avc1", "mp4v")
 
 
 class PipelineError(RuntimeError):
@@ -79,17 +81,11 @@ def run_pipeline(
     partial_path = output_path.with_name(
         f".{output_path.stem}.{uuid4().hex}.partial.mp4"
     )
-    writer = cv2.VideoWriter(
-        str(partial_path),
-        cv2.VideoWriter_fourcc(*"mp4v"),
-        fps,
-        (width, height),
-    )
-    if not writer.isOpened():
+    try:
+        writer, _codec = _open_writer(partial_path, fps, (width, height))
+    except PipelineError:
         capture.release()
-        writer.release()
-        partial_path.unlink(missing_ok=True)
-        raise PipelineError("Nao foi possivel criar o video de saida MP4.")
+        raise
 
     try:
         frames_processed = 0
@@ -145,6 +141,22 @@ def _validate_paths(input_path: Path, output_path: Path, model_path: Path) -> No
         raise PipelineError("O arquivo de saida ja existe e nao sera sobrescrito.")
     if input_path == output_path:
         raise PipelineError("A saida nao pode sobrescrever o video de entrada.")
+
+
+def _open_writer(path: Path, fps: float, size: tuple[int, int]) -> tuple[Any, str]:
+    """Abre o gravador com o primeiro codec disponível de OUTPUT_CODECS."""
+
+    for codec in OUTPUT_CODECS:
+        writer = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*codec), fps, size)
+        if writer.isOpened():
+            if codec != OUTPUT_CODECS[0]:
+                LOGGER.warning(
+                    "Codec %s indisponivel; gravando com %s.", OUTPUT_CODECS[0], codec
+                )
+            return writer, codec
+        writer.release()
+        path.unlink(missing_ok=True)
+    raise PipelineError("Nao foi possivel criar o video de saida MP4.")
 
 
 def _validate_device(device: str) -> None:
