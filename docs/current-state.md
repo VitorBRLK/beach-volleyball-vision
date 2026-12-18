@@ -273,5 +273,27 @@ no README.
 (definição na #7). **Informado/não verificado:** o Ultralytics e o peso
 `yolov8n.pt` usam AGPL-3.0.
 
-**Planejado:** tag `v0.1.0` e release no GitHub após o merge, com autorização
-explícita do responsável.
+**Confirmado (18/12/2026):** tag `v0.1.0` e release publicadas com autorização
+do responsável; a #9 foi fechada.
+
+## Saída em H.264 — 18/12/2026 (issue #15)
+
+**Confirmado:** `run.py` ganhou `OUTPUT_CODECS = ("avc1", "mp4v")` e
+`_open_writer`. A gravação tenta H.264 primeiro e, se o gravador não abrir, usa
+mp4v e registra um WARNING. Argumentos, extensão e mensagens da CLI não
+mudaram, e `app/` também não. `pytest -q`: `36 passed`; Ruff limpo.
+
+**Confirmado:** com o vídeo real, pela UI, o tempo foi de 181,31 s. A saída
+`h264` tem 2.831 quadros. O responsável relatou que o vídeo toca no Chrome, que
+o aviso de codec não aparece e que o download funciona. O RF-007 e o CA-005
+ficam **confirmados**.
+
+**Confirmado (piora):** a saída ficou com 709.819.943 bytes, cerca do dobro do
+mp4v. O H.264 é gravado pelo Media Foundation, que ignora
+`VIDEOWRITER_PROP_QUALITY`. O FFmpeg do OpenCV não grava H.264, e VP8, VP9 e
+AV1 são lentos demais. Após exibir o resultado, o Streamlit chegou a 1.492 MB
+(#14). Por decisão do responsável, a #15 é entregue assim. A compressão com
+encoder de taxa controlada, que é dependência nova, vai para a #24.
+
+**Planejado:** o responsável informou sets de 30–50 min. O limite de upload
+padrão (200 MB) foi registrado na #23.

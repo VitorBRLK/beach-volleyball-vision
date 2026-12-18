@@ -99,19 +99,28 @@ para evidências e pendências.
 Sem placar, estatísticas, identificação nominal, classificação de ações,
 rallies automáticos, 3D, API, banco, autenticação ou processamento em nuvem.
 
-## Limitações conhecidas da v0.1.0
+## Limitações conhecidas
 
-- **Reprodução no navegador:** a saída usa o codec mp4v (FMP4), que o Chrome
-  não reproduz. A interface avisa e o download funciona. Ver
-  [#15](https://github.com/VitorBRLK/beach-volleyball-vision/issues/15).
+Lista atualizada depois da v0.1.0. A lista publicada com a versão está no
+[README da tag v0.1.0](https://github.com/VitorBRLK/beach-volleyball-vision/blob/v0.1.0/README.md).
+
+- **Reprodução no navegador (resolvida após a v0.1.0, #15):** a saída passou a
+  ser H.264 e toca no Chrome. Se o encoder H.264 do Windows (Media Foundation)
+  não estiver disponível, o `run.py` volta para mp4v, e a interface mostra um
+  aviso e oferece o download.
 - **Queda do Streamlit durante uma execução:** o `run.py` continua rodando como
   processo órfão e a trava é liberada. Contorno: não fechar o Streamlit durante
   um processamento. Ver [#20](https://github.com/VitorBRLK/beach-volleyball-vision/issues/20).
-- **Memória ao exibir o resultado:** o Streamlit passou de cerca de 193 MB para
-  835 MB ao mostrar uma saída de 364 MB. Ver
+- **Memória ao exibir o resultado:** o Streamlit chegou a 1.492 MB ao mostrar
+  uma saída H.264 de 710 MB (antes, 835 MB com uma saída mp4v de 364 MB). Ver
   [#14](https://github.com/VitorBRLK/beach-volleyball-vision/issues/14).
-- **Tamanho da saída:** cerca de 6,6 vezes o vídeo de entrada (mesmo caso medido).
+- **Tamanho da saída:** com H.264, cerca de 7,5 MB por segundo de vídeo em 1080p30,
+  ou cerca de 12,8 vezes a entrada no caso medido. O encoder do Windows não
+  permite ajustar a qualidade. Um set de 50 min geraria cerca de 22 GB
+  (estimativa). Ver [#24](https://github.com/VitorBRLK/beach-volleyball-vision/issues/24).
   Os resultados em `data/outputs/` não são apagados automaticamente.
+- **Upload limitado a 200 MB** (padrão do Streamlit): vídeos de um set inteiro
+  (1–2 GB) são recusados. Ver [#23](https://github.com/VitorBRLK/beach-volleyball-vision/issues/23).
 - **Sem progresso nem timeout:** a interface mostra só "Processando vídeo" até
   o fim. Ver [#17](https://github.com/VitorBRLK/beach-volleyball-vision/issues/17)
   e [#16](https://github.com/VitorBRLK/beach-volleyball-vision/issues/16).

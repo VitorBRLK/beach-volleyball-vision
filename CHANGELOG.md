@@ -4,6 +4,14 @@ Todas as mudanças relevantes deste projeto são registradas aqui.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o
 versionamento segue [SemVer](https://semver.org/lang/pt-BR/).
 
+## [Unreleased]
+
+### Alterado
+- A saída do `run.py` passa a ser H.264 (`avc1`), reproduzível no Chrome, com
+  fallback para mp4v se o encoder não estiver disponível. Argumentos e extensão
+  `.mp4` não mudam. Num vídeo real de 94 s, o tempo foi de 181,31 s (antes,
+  197,48 s), mas a saída ficou com cerca do dobro do tamanho (#15, #24).
+
 ## [0.1.0] - 2026-12-18
 
 Primeira versão do MVP local (Fase 1 do `docs/roadmap.md`): interface Streamlit
@@ -42,6 +50,9 @@ em `127.0.0.1` para processar vídeos gravados de vôlei de praia em CPU.
 - O pipeline original não foi recuperado (#8).
 - O repositório ainda não tem licença (#7).
 
-Detalhes na seção "Limitações conhecidas da v0.1.0" do [README](README.md).
+Detalhes na seção "Limitações conhecidas da v0.1.0" do
+[README da tag](https://github.com/VitorBRLK/beach-volleyball-vision/blob/v0.1.0/README.md).
+
+[Unreleased]: https://github.com/VitorBRLK/beach-volleyball-vision/compare/v0.1.0...HEAD
 
 [0.1.0]: https://github.com/VitorBRLK/beach-volleyball-vision/releases/tag/v0.1.0
