@@ -12,7 +12,13 @@ import streamlit as st
 
 from app.runner import ExecutionStatus, PipelineRequest, PipelineResult, PipelineRunner
 from app.storage import remove_temporary_file, save_uploaded_file
-from app.validation import MODEL_EXTENSIONS, VIDEO_EXTENSIONS, ValidationError
+from app.validation import (
+    BROWSER_PLAYABLE_CODECS,
+    MODEL_EXTENSIONS,
+    VIDEO_EXTENSIONS,
+    ValidationError,
+    read_video_codec,
+)
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 WORK_ROOT = REPOSITORY_ROOT / "data" / "work"
@@ -500,6 +506,9 @@ def _render_result(result: PipelineResult | None) -> None:
         f"Tempo: {result.elapsed_seconds:.2f} s · "
         f"Tamanho: {_format_bytes(output_path.stat().st_size)}"
     )
+    playback_warning = _playback_warning(read_video_codec(output_path))
+    if playback_warning is not None:
+        st.warning(playback_warning)
     st.video(str(output_path))
     with output_path.open("rb") as output_file:
         st.download_button(
@@ -509,6 +518,25 @@ def _render_result(result: PipelineResult | None) -> None:
             mime="video/mp4",
             use_container_width=True,
         )
+
+
+def _playback_warning(codec: str | None) -> str | None:
+    """Avisa quando o codec da saída pode não ser reproduzido pelo navegador."""
+
+    download_hint = (
+        'Use o botão "Baixar vídeo anotado" para assistir em um reprodutor local.'
+    )
+    if codec is None:
+        return (
+            "Não foi possível identificar o codec deste vídeo, e o navegador pode "
+            f"não reproduzi-lo. {download_hint}"
+        )
+    if codec in BROWSER_PLAYABLE_CODECS:
+        return None
+    return (
+        f"O navegador pode não reproduzir este vídeo (codec {codec.upper()}). "
+        f"{download_hint}"
+    )
 
 
 def _format_bytes(size_bytes: int) -> str:
