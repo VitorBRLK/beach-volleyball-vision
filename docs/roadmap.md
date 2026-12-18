@@ -10,6 +10,10 @@ CA-007 está **confirmado no baseline**, porque o pipeline original não foi
 recuperado (#8). Por decisão do responsável, a v0.1.0 é publicada com essas
 limitações conhecidas.
 
+**Atualização (18/12/2026, #15):** com a saída H.264, a reprodução no Chrome foi
+**confirmada**, e o CA-005 passa a **confirmado** na `main` (ainda sem versão
+publicada). O tamanho da saída fica na #24.
+
 ## Fase 2 — Qualidade das detecções (hipótese futura)
 Avaliar falhas de YOLO em bola pequena; comparar modelos especializados; melhorar rastreamento/oclusões e persistência de IDs. Requer vídeos rotulados e métricas antes de escolher solução.
 

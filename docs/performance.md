@@ -17,6 +17,19 @@
 
 Medição única, com um vídeo. Não generalizar para outras resoluções ou durações sem repetir.
 
+## Saída H.264 — 18/12/2026 (#15)
+| Item | Valor | Status |
+|---|---|---|
+| Tempo total (UI), mesmo vídeo e configuração | 181,31 s (antes, 197,48 s com mp4v) | **confirmado** |
+| Saída | 709.819.943 bytes (≈12,8× a entrada), codec `h264` via Media Foundation, 2.831 quadros | **confirmado** |
+| RAM do Streamlit após exibir o resultado | 1.492 MB | **confirmado** |
+
+Regravação de 300 quadros reais 1080p30, sem inferência, em MB por segundo de
+vídeo: mp4v 3,55; H.264 (MSMF) 7,53, igual com qualidade 25, 50 e 75; VP8 5,01
+(~8 s de gravação por s de vídeo); VP9 4,55 (~26 s por s); AV1 não concluiu.
+**Confirmado.** A estimativa de ~22 GB por set de 50 min é **informado/não
+verificado**. Compressão com controle de taxa na #24.
+
 ## Linha de base a medir
 Versões de Python/PyTorch/OpenCV/YOLO; resolução, FPS e duração do vídeo; tamanho de entrada/saída; tempo de carregamento do modelo; tempo total; quadros processados por segundo; uso máximo de RAM, CPU e disco. Registrar máquina, modelo e configurações para comparação.
 

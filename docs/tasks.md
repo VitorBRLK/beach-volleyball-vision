@@ -19,7 +19,7 @@ Critérios CA referem-se a `prd.md`.
 | BL-005 | Seleção e validação | P0 | BL-004 | app/web.py | CA-002; arquivos inválidos | Código e testes unitários **confirmado** |
 | BL-006 | Iniciar execução | P0 | BL-003, BL-005 | app/web.py | CA-003; integração | Integração baseline sintética **confirmado**; vídeo real **planejado** |
 | BL-007 | Estado e erros | P0 | BL-006 | app/web.py | CA-004; mocks de falha | Código e mocks de falha **confirmado** |
-| BL-008 | Reproduzir saída | P0 | BL-006 | app/web.py | CA-005; navegador/codec | Chrome: player não toca a saída FMP4; aviso de codec e download **confirmados** (#3); codec compatível pendente (#15) |
+| BL-008 | Reproduzir saída | P0 | BL-006 | app/web.py | CA-005; navegador/codec | Saída H.264 reproduzida no Chrome **confirmado** (#15); aviso para fallback mp4v (#3); tamanho pendente (#24) |
 | BL-009 | Acesso à saída | P0 | BL-006 | app/web.py | CA-005; arquivo íntegro | Código, teste automatizado de bytes e SHA-256 do download real **confirmado** (#4) |
 | BL-010 | Controle de concorrência | P0 | BL-003 | app/runner.py | CA-006; dupla tentativa | Testes com processos reais e correção da mensagem no Windows **confirmado** (#5); processo órfão após queda **confirmado** como lacuna (#20) |
 | BL-011 | Configurar YOLO | P0 | BL-003 | app/web.py | Modelo válido/inválido; testes | Upload, peso padrão, classes e inferência sintética **confirmado** |

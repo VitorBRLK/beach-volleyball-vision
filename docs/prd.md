@@ -27,7 +27,7 @@ Abrir navegador local → escolher arquivo → validar vídeo/modelo → selecio
 | RF-004 | Selecionar dispositivo com CPU padrão | **Confirmado** no código e smoke sintético |
 | RF-005 | Iniciar pipeline existente via adaptador | Baseline **confirmado**; pipeline original não fornecido |
 | RF-006 | Mostrar idle/running/completed/failed | Confirmado no código; teste não verificado |
-| RF-007 | Reproduzir vídeo anotado compatível com navegador | **Parcial**: no Chrome, a saída mp4v/FMP4 não toca; aviso e download **confirmados** (#3); compatibilidade pendente na #15 |
+| RF-007 | Reproduzir vídeo anotado compatível com navegador | **Confirmado** (#15): saída H.264 toca no Chrome, sem aviso; fallback mp4v mantém aviso e download (#3); tamanho na #24 |
 | RF-008 | Disponibilizar arquivo de saída | **Confirmado**: teste automatizado de bytes do download e SHA-256 do download real (#4) |
 | RF-009 | Impedir execuções simultâneas | **Confirmado** com processos reais (#5); exceção: queda do Streamlit deixa `run.py` órfão com a trava livre (#20) |
 | RF-010 | Mostrar informações básicas verificáveis da execução | Confirmado no código; execução não verificada |
