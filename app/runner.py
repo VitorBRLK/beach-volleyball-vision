@@ -58,12 +58,14 @@ class ExecutionLock:
     def __enter__(self) -> Self:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         handle = self.path.open("a+b")
-        handle.seek(0)
-        if handle.read(1) == b"":
-            handle.write(b"0")
-            handle.flush()
-        handle.seek(0)
         try:
+            # No Windows, ler o byte travado por outro processo já falha com
+            # PermissionError; por isso a leitura fica dentro do mesmo try.
+            handle.seek(0)
+            if handle.read(1) == b"":
+                handle.write(b"0")
+                handle.flush()
+            handle.seek(0)
             if os.name == "nt":
                 import msvcrt
 
