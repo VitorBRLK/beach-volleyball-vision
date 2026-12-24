@@ -29,7 +29,7 @@ Abrir navegador local → escolher arquivo → validar vídeo/modelo → selecio
 | RF-006 | Mostrar idle/running/completed/failed | Confirmado no código; teste não verificado |
 | RF-007 | Reproduzir vídeo anotado compatível com navegador | **Confirmado** (#15): saída H.264 toca no Chrome, sem aviso; fallback mp4v mantém aviso e download (#3); tamanho na #24 |
 | RF-008 | Disponibilizar arquivo de saída | **Confirmado**: teste automatizado de bytes do download e SHA-256 do download real (#4) |
-| RF-009 | Impedir execuções simultâneas | **Confirmado** com processos reais (#5); exceção: queda do Streamlit deixa `run.py` órfão com a trava livre (#20) |
+| RF-009 | Impedir execuções simultâneas | **Confirmado** com processos reais (#5), inclusive na queda do Streamlit no Windows (#20) |
 | RF-010 | Mostrar informações básicas verificáveis da execução | Confirmado no código; execução não verificada |
 | RF-011 | Preservar a CLI existente | Contrato baseline **confirmado**; CLI original ausente |
 | RF-012 | Reconhecer ações e gerar estatísticas | Fora de escopo |
@@ -42,7 +42,7 @@ Abrir navegador local → escolher arquivo → validar vídeo/modelo → selecio
 | RNF-003 | Não carregar vídeo inteiro na RAM | Cópia em blocos confirmada; Streamlit não verificado |
 | RNF-004 | UI acessível apenas em 127.0.0.1 por padrão | Confirmado na configuração; smoke não verificado |
 | RNF-005 | Isolar UI de processamento | Confirmado no código |
-| RNF-006 | Preservar original e limpar temporários com segurança | Confirmado no código; teste não verificado |
+| RNF-006 | Preservar original e limpar temporários com segurança | **Confirmado** para restos de execução interrompida, por testes (#20) |
 | RNF-007 | Logging e erros observáveis | **Confirmado** no código e smoke da CLI |
 | RNF-008 | Testes automatizados sem inferência pesada por padrão | **Confirmado**: 21 testes |
 
