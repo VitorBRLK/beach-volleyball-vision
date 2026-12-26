@@ -28,6 +28,7 @@ foi criado `run.py` como baseline mínimo para detectar as classes genéricas
 - `run.py`: CLI baseline de inferência YOLO quadro a quadro.
 - `app/web.py`: formulário, estados e apresentação do resultado.
 - `app/runner.py`: validação do contrato, trava e subprocesso da CLI.
+- `app/process_guard.py`: encerra o `run.py` se o Streamlit cair (Windows).
 - `app/validation.py`: validação OpenCV e de modelo.
 - `app/storage.py`: arquivos temporários controlados.
 - `tests/`: testes unitários sem inferência pesada.
@@ -108,9 +109,10 @@ Lista atualizada depois da v0.1.0. A lista publicada com a versão está no
   ser H.264 e toca no Chrome. Se o encoder H.264 do Windows (Media Foundation)
   não estiver disponível, o `run.py` volta para mp4v, e a interface mostra um
   aviso e oferece o download.
-- **Queda do Streamlit durante uma execução:** o `run.py` continua rodando como
-  processo órfão e a trava é liberada. Contorno: não fechar o Streamlit durante
-  um processamento. Ver [#20](https://github.com/VitorBRLK/beach-volleyball-vision/issues/20).
+- **Queda do Streamlit durante uma execução (resolvida após a v0.1.0, #20):** no
+  Windows, o `run.py` é encerrado junto. O processamento é perdido, e os arquivos
+  temporários ficam em disco até a execução seguinte. Fora do Windows, o
+  `run.py` ainda pode ficar órfão. Ver [#20](https://github.com/VitorBRLK/beach-volleyball-vision/issues/20).
 - **Memória ao exibir o resultado:** o Streamlit chegou a 1.492 MB ao mostrar
   uma saída H.264 de 710 MB (antes, 835 MB com uma saída mp4v de 364 MB). Ver
   [#14](https://github.com/VitorBRLK/beach-volleyball-vision/issues/14).

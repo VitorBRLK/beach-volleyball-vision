@@ -2,14 +2,20 @@
 
 from __future__ import annotations
 
+import logging
+import re
 import shutil
+from collections.abc import Iterable
 from pathlib import Path
 from typing import BinaryIO
 from uuid import uuid4
 
-from app.validation import ValidationError
+from app.validation import MODEL_EXTENSIONS, VIDEO_EXTENSIONS, ValidationError
 
+LOGGER = logging.getLogger(__name__)
 CHUNK_SIZE = 1024 * 1024
+# Nome gerado por save_uploaded_file: uuid4 em hexadecimal.
+_GENERATED_STEM = re.compile(r"[0-9a-f]{32}")
 
 
 def save_uploaded_file(
@@ -62,3 +68,27 @@ def remove_temporary_file(path: Path | None, controlled_dir: Path) -> None:
     if resolved.is_relative_to(root) and resolved.is_file():
         resolved.unlink(missing_ok=True)
 
+
+def remove_interrupted_leftovers(
+    work_root: Path, output_root: Path, keep: Iterable[Path]
+) -> None:
+    """Remove parciais e uploads deixados por uma execução interrompida.
+
+    Deve ser chamada com a trava de execução adquirida. Só apaga nomes gerados
+    pelo sistema; resultados concluídos e os arquivos em ``keep`` são mantidos.
+    """
+
+    kept = {path.resolve() for path in keep}
+    leftovers = [(path, output_root) for path in output_root.glob(".*.partial.mp4")]
+    leftovers += [
+        (path, work_root)
+        for path in work_root.rglob("*")
+        if _GENERATED_STEM.fullmatch(path.stem)
+        and path.suffix.lower() in VIDEO_EXTENSIONS | MODEL_EXTENSIONS
+        and path.resolve() not in kept
+    ]
+    for path, root in leftovers:
+        try:
+            remove_temporary_file(path, root)
+        except OSError:
+            LOGGER.warning("Não foi possível remover um arquivo temporário antigo.")

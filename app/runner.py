@@ -5,7 +5,6 @@ from __future__ import annotations
 import logging
 import os
 import shutil
-import subprocess
 import sys
 import tempfile
 from dataclasses import dataclass
@@ -14,6 +13,8 @@ from pathlib import Path
 from time import perf_counter
 from typing import IO, Self
 
+from app.process_guard import run_guarded
+from app.storage import remove_interrupted_leftovers
 from app.validation import ValidationError, probe_video, validate_model
 
 LOGGER = logging.getLogger(__name__)
@@ -135,20 +136,21 @@ class PipelineRunner:
         try:
             self._validate_request(request)
             with ExecutionLock(self.lock_path):
+                # Com a trava adquirida, nenhum outro pipeline usa esses arquivos.
+                remove_interrupted_leftovers(
+                    self.repository_root / "data" / "work",
+                    self.repository_root / "data" / "outputs",
+                    keep=(request.input_path, request.model_path),
+                )
                 with tempfile.TemporaryFile(mode="w+b") as process_log:
-                    completed = subprocess.run(
-                        self.build_command(request),
-                        cwd=self.repository_root,
-                        stdout=process_log,
-                        stderr=subprocess.STDOUT,
-                        shell=False,
-                        check=False,
+                    return_code = run_guarded(
+                        self.build_command(request), self.repository_root, process_log
                     )
                     diagnostic = _read_log_tail(process_log)
-                if completed.returncode != 0:
+                if return_code != 0:
                     LOGGER.error(
                         "Pipeline finalizou com código %s: %s",
-                        completed.returncode,
+                        return_code,
                         diagnostic,
                     )
                     return self._failed(

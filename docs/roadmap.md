@@ -14,6 +14,9 @@ limitações conhecidas.
 **confirmada**, e o CA-005 passa a **confirmado** na `main` (ainda sem versão
 publicada). O tamanho da saída fica na #24.
 
+**Atualização (24/12/2026, #20):** a exceção do CA-006 foi corrigida no Windows e
+**confirmada** com processos reais, sem inferência.
+
 ## Fase 2 — Qualidade das detecções (hipótese futura)
 Avaliar falhas de YOLO em bola pequena; comparar modelos especializados; melhorar rastreamento/oclusões e persistência de IDs. Requer vídeos rotulados e métricas antes de escolher solução.
 

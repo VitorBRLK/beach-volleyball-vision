@@ -297,3 +297,22 @@ encoder de taxa controlada, que é dependência nova, vai para a #24.
 
 **Planejado:** o responsável informou sets de 30–50 min. O limite de upload
 padrão (200 MB) foi registrado na #23.
+
+## Encerramento do run.py com o Streamlit — 24/12/2026 (issue #20)
+
+**Confirmado:** `app/process_guard.py` associa o `run.py` a um Job Object do
+Windows (`ctypes`, sem nova dependência). Em `tests/test_process_guard.py`, com
+processos reais e um `run.py` falso, o pai é morto durante a execução, o filho
+para e a trava é readquirida. O mesmo teste falhava antes da correção. Se o
+vínculo não puder ser criado, o filho é encerrado e a execução falha.
+
+**Confirmado:** com a trava adquirida, `remove_interrupted_leftovers`
+(`app/storage.py`) apaga `.*.partial.mp4` em `data/outputs` e, em `data/work`,
+somente arquivos com nome gerado pelo sistema. Os arquivos da execução atual e os
+resultados concluídos são mantidos. `run.py` não mudou.
+
+**Limitações:** fora do Windows não há vínculo; uma queda entre iniciar o filho e
+associá-lo ainda deixaria um órfão; os restos ficam em disco até a execução
+seguinte; um upload feito em outra aba no momento da limpeza pode ser perdido.
+
+**Planejado:** homologação com a interface e vídeo real (não executada).

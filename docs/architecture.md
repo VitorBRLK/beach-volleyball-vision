@@ -29,6 +29,12 @@ Arquivo de vídeo anotado + metadados medidos
 ## Decisões e trade-offs
 Adaptador via subprocesso reduz acoplamento e risco de regressão, mas requer tratamento de logs/erros e sincronização com reruns. Integração por import direto só se auditoria mostrar API interna estável e vantagens claras. Streamlit dispensa frontend separado e REST, mas exige cuidado com estado e operações longas.
 
+**Vida do subprocesso (#20):** `app/process_guard.py` associa o `run.py` a um Job
+Object do Windows com encerramento ao fechar. Se o Streamlit cair, o sistema
+encerra o filho. A alternativa, fazer o filho também adquirir a trava, foi
+descartada: o órfão continuaria usando CPU e a CLI teria de mudar. Usa `ctypes`,
+sem nova dependência; fora do Windows não há esse vínculo.
+
 ## Evolução
 Separar componentes apenas quando necessidade real surgir; futuras fases de tracking e estatísticas não justificam arquitetura distribuída agora. A estrutura de pastas sugerida no prompt não deve ser imposta ao repositório existente.
 

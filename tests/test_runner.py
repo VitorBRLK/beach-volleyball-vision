@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import subprocess
 from pathlib import Path
 from unittest.mock import patch
 
@@ -36,31 +35,28 @@ def test_build_command_preserves_paths_with_spaces(tmp_path: Path) -> None:
 def test_success_requires_created_readable_output(tmp_path: Path) -> None:
     request = _request(tmp_path)
 
-    def run_pipeline(
-        *_args: object, **_kwargs: object
-    ) -> subprocess.CompletedProcess[str]:
+    def run_pipeline(*_args: object) -> int:
         request.output_path.parent.mkdir(parents=True, exist_ok=True)
         request.output_path.write_bytes(b"video anotado")
-        return subprocess.CompletedProcess([], 0, "ok", "")
+        return 0
 
     with (
         patch("app.runner.probe_video"),
-        patch("app.runner.subprocess.run", side_effect=run_pipeline) as run_mock,
+        patch("app.runner.run_guarded", side_effect=run_pipeline) as run_mock,
     ):
         result = PipelineRunner(tmp_path).execute(request)
 
     assert result.status == ExecutionStatus.COMPLETED
     assert result.output_path == request.output_path.resolve()
-    assert run_mock.call_args.kwargs["shell"] is False
+    run_mock.assert_called_once()
 
 
 def test_nonzero_exit_is_failure(tmp_path: Path) -> None:
     request = _request(tmp_path)
-    completed = subprocess.CompletedProcess([], 2, "", "erro controlado")
 
     with (
         patch("app.runner.probe_video"),
-        patch("app.runner.subprocess.run", return_value=completed),
+        patch("app.runner.run_guarded", return_value=2),
     ):
         result = PipelineRunner(tmp_path).execute(request)
 
@@ -70,11 +66,10 @@ def test_nonzero_exit_is_failure(tmp_path: Path) -> None:
 
 def test_missing_output_is_failure(tmp_path: Path) -> None:
     request = _request(tmp_path)
-    completed = subprocess.CompletedProcess([], 0, "ok", "")
 
     with (
         patch("app.runner.probe_video"),
-        patch("app.runner.subprocess.run", return_value=completed),
+        patch("app.runner.run_guarded", return_value=0),
     ):
         result = PipelineRunner(tmp_path).execute(request)
 
@@ -90,7 +85,7 @@ def test_invalid_device_does_not_start_subprocess(tmp_path: Path) -> None:
 
     with (
         patch("app.runner.probe_video"),
-        patch("app.runner.subprocess.run") as run_mock,
+        patch("app.runner.run_guarded") as run_mock,
     ):
         result = PipelineRunner(tmp_path).execute(invalid)
 
@@ -107,7 +102,7 @@ def test_missing_cli_does_not_start_subprocess(tmp_path: Path) -> None:
         work / "modelo.pt",
     )
 
-    with patch("app.runner.subprocess.run") as run_mock:
+    with patch("app.runner.run_guarded") as run_mock:
         result = PipelineRunner(tmp_path).execute(request)
 
     assert result.status == ExecutionStatus.FAILED
@@ -126,7 +121,7 @@ def test_concurrent_execution_does_not_start_subprocess(tmp_path: Path) -> None:
                 "Já existe um processamento em andamento."
             ),
         ),
-        patch("app.runner.subprocess.run") as run_mock,
+        patch("app.runner.run_guarded") as run_mock,
     ):
         result = PipelineRunner(tmp_path).execute(request)
 

@@ -11,6 +11,13 @@ versionamento segue [SemVer](https://semver.org/lang/pt-BR/).
   fallback para mp4v se o encoder não estiver disponível. Argumentos e extensão
   `.mp4` não mudam. Num vídeo real de 94 s, o tempo foi de 181,31 s (antes,
   197,48 s), mas a saída ficou com cerca do dobro do tamanho (#15, #24).
+- Ao iniciar, uma execução apaga os restos de execuções interrompidas:
+  `.partial.mp4` em `data/outputs` e uploads abandonados em `data/work`.
+  Resultados concluídos não são apagados (#20).
+
+### Corrigido
+- No Windows, se o Streamlit cair durante uma execução, o `run.py` é encerrado
+  junto, em vez de continuar como processo órfão com a trava livre (#20).
 
 ## [0.1.0] - 2026-12-18
 

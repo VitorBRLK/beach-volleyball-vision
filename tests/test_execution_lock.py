@@ -147,7 +147,7 @@ def test_runner_rejects_execution_while_other_process_holds_lock(
         _lock_holder(runner.lock_path, tmp_path),
         patch("app.runner.probe_video"),
         patch("app.runner.validate_model"),
-        patch("app.runner.subprocess.run") as run_mock,
+        patch("app.runner.run_guarded") as run_mock,
     ):
         result = runner.execute(request)
 
