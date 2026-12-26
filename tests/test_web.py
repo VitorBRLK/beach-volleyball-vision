@@ -10,6 +10,8 @@ from app import web
 from app.runner import ExecutionStatus, PipelineResult
 from app.validation import ValidationError
 
+RESULT_NAME = f"resultado_{'a1' * 16}.mp4"
+
 
 class UploadedBytes(BytesIO):
     def __init__(self, content: bytes, name: str) -> None:
@@ -19,7 +21,7 @@ class UploadedBytes(BytesIO):
 
 
 def test_dashboard_exposes_real_idle_state() -> None:
-    entrypoint = Path(__file__).resolve().parents[1] / "streamlit_app.py"
+    entrypoint = Path(__file__).resolve().parents[1] / "streamlit_page.py"
     app = AppTest.from_file(entrypoint).run(timeout=10)
 
     assert not app.exception
@@ -163,7 +165,7 @@ def _write_mp4v_video(path: Path) -> Path:
 
 
 def test_result_warns_when_codec_is_not_browser_playable(tmp_path: Path) -> None:
-    app = _run_result(_write_mp4v_video(tmp_path / "resultado.mp4"))
+    app = _run_result(_write_mp4v_video(tmp_path / RESULT_NAME))
 
     assert not app.exception
     expected = (
@@ -171,22 +173,22 @@ def test_result_warns_when_codec_is_not_browser_playable(tmp_path: Path) -> None
         '"Baixar vídeo anotado" para assistir em um reprodutor local.'
     )
     assert [warning.value for warning in app.warning] == [expected]
-    assert len(app.get("download_button")) == 1
+    assert len(app.get("link_button")) == 1
 
 
 def test_result_does_not_warn_for_browser_playable_codec(tmp_path: Path) -> None:
     app = _run_result(
-        _write_mp4v_video(tmp_path / "resultado.mp4"), override=True, codec="avc1"
+        _write_mp4v_video(tmp_path / RESULT_NAME), override=True, codec="avc1"
     )
 
     assert not app.exception
     assert len(app.warning) == 0
-    assert len(app.get("download_button")) == 1
+    assert len(app.get("link_button")) == 1
 
 
 def test_result_warns_when_codec_is_unknown(tmp_path: Path) -> None:
     app = _run_result(
-        _write_mp4v_video(tmp_path / "resultado.mp4"), override=True, codec=None
+        _write_mp4v_video(tmp_path / RESULT_NAME), override=True, codec=None
     )
 
     assert not app.exception
@@ -198,63 +200,16 @@ def test_result_warns_when_codec_is_unknown(tmp_path: Path) -> None:
     assert [warning.value for warning in app.warning] == [expected]
 
 
-def _capture_download_script(output: str, record: str) -> None:
-    import hashlib
-    import json
-    from pathlib import Path
-    from unittest.mock import patch
+def test_result_is_linked_instead_of_loaded_into_memory(tmp_path: Path) -> None:
+    output = _write_mp4v_video(tmp_path / RESULT_NAME)
 
-    from app import web
-    from app.runner import ExecutionStatus, PipelineResult
-
-    original = web.st.download_button
-
-    def capture(label: str, data: object, **kwargs: object) -> object:
-        content = data.read() if hasattr(data, "read") else data
-        assert isinstance(content, bytes)
-        Path(record).write_text(
-            json.dumps(
-                {
-                    "sha256": hashlib.sha256(content).hexdigest(),
-                    "size": len(content),
-                    "file_name": kwargs.get("file_name"),
-                    "mime": kwargs.get("mime"),
-                }
-            ),
-            encoding="utf-8",
-        )
-        return original(label, data=content, **kwargs)
-
-    result = PipelineResult(
-        status=ExecutionStatus.COMPLETED,
-        elapsed_seconds=1.0,
-        output_path=Path(output),
-    )
-    with patch("app.web.st.download_button", side_effect=capture):
-        web._render_result(result)
-
-
-def test_download_button_serves_exact_output_bytes(tmp_path: Path) -> None:
-    import hashlib
-    import json
-
-    output = _write_mp4v_video(tmp_path / "resultado.mp4")
-    record = tmp_path / "download.json"
-
-    app = AppTest.from_function(
-        _capture_download_script, args=(str(output), str(record))
-    ).run(timeout=10)
+    app = _run_result(output)
 
     assert not app.exception
-    assert len(app.get("download_button")) == 1
-    served = json.loads(record.read_text(encoding="utf-8"))
-    expected = output.read_bytes()
-    assert served == {
-        "sha256": hashlib.sha256(expected).hexdigest(),
-        "size": len(expected),
-        "file_name": "resultado.mp4",
-        "mime": "video/mp4",
-    }
+    url = f"http://127.0.0.1:8501/resultados/{RESULT_NAME}"
+    assert app.get("video")[0].proto.url == url
+    assert app.get("link_button")[0].proto.url == f"{url}?download=1"
+    assert len(app.get("download_button")) == 0
 
 
 def test_format_bytes_uses_measured_units() -> None:

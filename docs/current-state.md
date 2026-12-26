@@ -316,3 +316,25 @@ associá-lo ainda deixaria um órfão; os restos ficam em disco até a execuçã
 seguinte; um upload feito em outra aba no momento da limpeza pode ser perdido.
 
 **Planejado:** homologação com a interface e vídeo real (não executada).
+
+## Resultado sem carregar o vídeo na memória — 26/12/2026 (issue #14)
+
+**Confirmado:** a causa era o armazenamento em memória do Streamlit. `st.video` e
+`st.download_button` guardavam, cada um, uma cópia do arquivo. Agora
+`app/media.py` serve `data/outputs` por uma rota própria, `streamlit_app.py`
+declara essa rota e a página fica em `streamlit_page.py`. O comando de execução,
+`run.py` e `requirements.txt` não mudaram.
+
+**Confirmado:** na interface real, com Chrome headless, um vídeo sintético curto foi
+enviado, processado em CPU e reproduzido. Com a saída completada até 710 MB, o
+pico de RAM do Streamlit foi de 90 MB, o vídeo tocou e o download veio inteiro.
+O servidor continua escutando somente em `127.0.0.1`.
+
+**Confirmado:** a revisão do PR #27 encontrou duas regressões do `st.App`: o navegador
+não abria sozinho e o servidor não encerrava com um envio parado. `app/server.py`
+corrige ambas, com testes em `tests/test_server.py` que falhavam antes.
+
+**Limitações:** o upload ainda usa memória (#23); não há autenticação na rota. Ao
+encerrar o servidor, um download em andamento é interrompido após 3 s.
+
+**Planejado:** homologação com vídeo real e clique no download pelo responsável.

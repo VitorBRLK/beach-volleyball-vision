@@ -30,6 +30,14 @@ vídeo: mp4v 3,55; H.264 (MSMF) 7,53, igual com qualidade 25, 50 e 75; VP8 5,01
 **Confirmado.** A estimativa de ~22 GB por set de 50 min é **informado/não
 verificado**. Compressão com controle de taxa na #24.
 
+## Memória ao exibir o resultado — 26/12/2026 (#14)
+| Item | Valor | Status |
+|---|---|---|
+| Pico de RAM do Streamlit, saída de 710 MB, interface real | 90 MB (antes, 1.492 MB na #15) | **confirmado** |
+
+Medição única, no Chrome headless. A saída veio de um vídeo sintético curto,
+completado até 710 MB com dados de preenchimento.
+
 ## Linha de base a medir
 Versões de Python/PyTorch/OpenCV/YOLO; resolução, FPS e duração do vídeo; tamanho de entrada/saída; tempo de carregamento do modelo; tempo total; quadros processados por segundo; uso máximo de RAM, CPU e disco. Registrar máquina, modelo e configurações para comparação.
 

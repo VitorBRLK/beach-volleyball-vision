@@ -39,7 +39,7 @@ Abrir navegador local → escolher arquivo → validar vídeo/modelo → selecio
 |---|---|---|
 | RNF-001 | Executar localmente no Windows | **Confirmado** com smoke sintético |
 | RNF-002 | CPU padrão, GPU não obrigatória | **Confirmado** com PyTorch CPU |
-| RNF-003 | Não carregar vídeo inteiro na RAM | Cópia em blocos confirmada; Streamlit não verificado |
+| RNF-003 | Não carregar vídeo inteiro na RAM | **Confirmado** na cópia e na exibição do resultado (#14); upload pendente (#23) |
 | RNF-004 | UI acessível apenas em 127.0.0.1 por padrão | Confirmado na configuração; smoke não verificado |
 | RNF-005 | Isolar UI de processamento | Confirmado no código |
 | RNF-006 | Preservar original e limpar temporários com segurança | **Confirmado** para restos de execução interrompida, por testes (#20) |

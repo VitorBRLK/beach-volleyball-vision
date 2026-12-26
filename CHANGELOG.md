@@ -14,8 +14,12 @@ versionamento segue [SemVer](https://semver.org/lang/pt-BR/).
 - Ao iniciar, uma execução apaga os restos de execuções interrompidas:
   `.partial.mp4` em `data/outputs` e uploads abandonados em `data/work`.
   Resultados concluídos não são apagados (#20).
+- O botão "Baixar vídeo anotado" passa a ser um link para o arquivo local, que o
+  Streamlit abre em nova aba (#14).
 
 ### Corrigido
+- O resultado é enviado ao navegador direto do disco, sem ocupar a memória do
+  Streamlit. Com uma saída de 710 MB, o pico foi de 90 MB; antes, 1.492 MB (#14).
 - No Windows, se o Streamlit cair durante uma execução, o `run.py` é encerrado
   junto, em vez de continuar como processo órfão com a trava livre (#20).
 
