@@ -29,6 +29,7 @@ foi criado `run.py` como baseline mínimo para detectar as classes genéricas
 - `run.py`: CLI baseline de inferência YOLO quadro a quadro.
 - `app/web.py`: formulário, estados e apresentação do resultado.
 - `app/media.py`: envia os resultados ao navegador direto do disco.
+- `app/server.py`: abre o navegador e limita a espera ao encerrar.
 - `app/runner.py`: validação do contrato, trava e subprocesso da CLI.
 - `app/process_guard.py`: encerra o `run.py` se o Streamlit cair (Windows).
 - `app/validation.py`: validação OpenCV e de modelo.

@@ -41,6 +41,12 @@ inteiro na memória. Por isso `streamlit_app.py` declara um `st.App` com a rota
 Os arquivos estáticos do Streamlit foram descartados: recusam arquivos acima de
 200 MB. O módulo importa `starlette`, instalado como dependência do Streamlit.
 
+Com `st.App`, o Streamlit não abre o navegador e, ao encerrar, espera sem prazo os
+envios em andamento. `app/server.py` corrige os dois pontos no `lifespan`: abre a
+interface quando o servidor está pronto, exceto com `server.headless`, e limita a
+espera a 3 s. Para isso, localiza o `uvicorn.Server` pelo tratador de SIGINT, já que
+o Streamlit não o expõe; uma atualização do Streamlit ou do uvicorn pode exigir ajuste.
+
 ## Evolução
 Separar componentes apenas quando necessidade real surgir; futuras fases de tracking e estatísticas não justificam arquitetura distribuída agora. A estrutura de pastas sugerida no prompt não deve ser imposta ao repositório existente.
 

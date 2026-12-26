@@ -330,6 +330,11 @@ enviado, processado em CPU e reproduzido. Com a saída completada até 710 MB, o
 pico de RAM do Streamlit foi de 90 MB, o vídeo tocou e o download veio inteiro.
 O servidor continua escutando somente em `127.0.0.1`.
 
-**Limitações:** o upload ainda usa memória (#23); não há autenticação na rota.
+**Confirmado:** a revisão do PR #27 encontrou duas regressões do `st.App`: o navegador
+não abria sozinho e o servidor não encerrava com um envio parado. `app/server.py`
+corrige ambas, com testes em `tests/test_server.py` que falhavam antes.
+
+**Limitações:** o upload ainda usa memória (#23); não há autenticação na rota. Ao
+encerrar o servidor, um download em andamento é interrompido após 3 s.
 
 **Planejado:** homologação com vídeo real e clique no download pelo responsável.
