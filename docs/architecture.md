@@ -35,6 +35,12 @@ encerra o filho. A alternativa, fazer o filho também adquirir a trava, foi
 descartada: o órfão continuaria usando CPU e a CLI teria de mudar. Usa `ctypes`,
 sem nova dependência; fora do Windows não há esse vínculo.
 
+**Entrega do resultado (#14):** `st.video` e `st.download_button` guardam o arquivo
+inteiro na memória. Por isso `streamlit_app.py` declara um `st.App` com a rota
+`/resultados/<nome>` (`app/media.py`), que lê do disco em blocos e aceita `Range`.
+Os arquivos estáticos do Streamlit foram descartados: recusam arquivos acima de
+200 MB. O módulo importa `starlette`, instalado como dependência do Streamlit.
+
 ## Evolução
 Separar componentes apenas quando necessidade real surgir; futuras fases de tracking e estatísticas não justificam arquitetura distribuída agora. A estrutura de pastas sugerida no prompt não deve ser imposta ao repositório existente.
 

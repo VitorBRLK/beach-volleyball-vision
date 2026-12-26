@@ -10,6 +10,7 @@ from uuid import uuid4
 
 import streamlit as st
 
+from app.media import result_url
 from app.runner import ExecutionStatus, PipelineRequest, PipelineResult, PipelineRunner
 from app.storage import remove_temporary_file, save_uploaded_file
 from app.validation import (
@@ -509,15 +510,15 @@ def _render_result(result: PipelineResult | None) -> None:
     playback_warning = _playback_warning(read_video_codec(output_path))
     if playback_warning is not None:
         st.warning(playback_warning)
-    st.video(str(output_path))
-    with output_path.open("rb") as output_file:
-        st.download_button(
-            "Baixar vídeo anotado",
-            data=output_file,
-            file_name=output_path.name,
-            mime="video/mp4",
-            use_container_width=True,
-        )
+    video_url = result_url(
+        output_path.name, st.context.url, st.get_option("server.port")
+    )
+    st.video(video_url)
+    st.link_button(
+        "Baixar vídeo anotado",
+        f"{video_url}?download=1",
+        use_container_width=True,
+    )
 
 
 def _playback_warning(codec: str | None) -> str | None:
